@@ -4,6 +4,7 @@ import { createApp } from '../src/app.js'
 import { Team } from '../src/models/Team.js'
 import { Player } from '../src/models/Player.js'
 import { User } from '../src/models/User.js'
+import { OtpChallenge } from '../src/models/OtpChallenge.js'
 import { UserRole, PlayerStatus, type APP_ROLE } from '../src/models/enums.js'
 
 const TEST_URI = process.env.TEST_MONGODB_URI || 'mongodb://127.0.0.1:27017/ipl_auction_test'
@@ -36,6 +37,7 @@ export async function cleanDB() {
     Team.deleteMany({}),
     Player.deleteMany({}),
     User.deleteMany({}),
+    OtpChallenge.deleteMany({}),
     mongoose.model('AuctionTransaction').deleteMany({}),
     mongoose.model('Settings').deleteMany({}),
     mongoose.model('Result').deleteMany({}),

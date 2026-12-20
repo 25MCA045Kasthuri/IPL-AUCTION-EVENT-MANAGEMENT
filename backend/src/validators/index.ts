@@ -87,9 +87,15 @@ export const loginSchema = z.object({
   password: z.string().min(1, 'Password required'),
 })
 
-export const changePasswordSchema = z
+// Step 2 of the password change: verify the current password, then email an OTP.
+export const requestOtpSchema = z.object({
+  currentPassword: z.string().min(1, 'Current password is required'),
+})
+
+// Step 3: only applied after the OTP challenge verifies successfully.
+export const verifyOtpChangeSchema = z
   .object({
-    currentPassword: z.string().min(1, 'Current password is required'),
+    otp: z.string().trim().regex(/^\d{6}$/, 'OTP must be a 6-digit code'),
     newPassword: z.string().min(1, 'New password is required'),
     confirmPassword: z.string().min(1, 'Confirm new password is required'),
   })

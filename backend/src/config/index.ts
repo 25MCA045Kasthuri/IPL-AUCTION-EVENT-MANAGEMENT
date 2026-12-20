@@ -33,6 +33,15 @@ export const config = {
     ranking: num(process.env.RANKING_WEIGHT, 70),
     purse: num(process.env.PURSE_WEIGHT, 30),
   },
+  // SMTP delivery for admin password-change OTPs (set in Render dashboard).
+  smtp: {
+    host: process.env.SMTP_HOST || '',
+    port: num(process.env.SMTP_PORT, 587),
+    secure: process.env.SMTP_SECURE === 'true',
+    user: process.env.SMTP_USER || '',
+    pass: process.env.SMTP_PASS || '',
+    from: process.env.SMTP_FROM || process.env.SMTP_USER || '',
+  },
   maxSquadPlayers: 25,
   defaultPurse: 90,
 }

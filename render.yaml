@@ -24,3 +24,16 @@ services:
         sync: false
       - key: CLIENT_URL
         sync: false
+      # Email OTP delivery for admin password change (SMTP credentials)
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        sync: false
+      - key: SMTP_SECURE
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: SMTP_FROM
+        sync: false
