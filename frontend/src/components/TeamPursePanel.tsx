@@ -19,10 +19,10 @@ export default function TeamPursePanel({ summaries, canEdit = false, onSaved }: 
     drafts[id] ?? { captain: captain ?? '', viceCaptain: viceCaptain ?? '' }
 
   const setDraft = (id: string, field: 'captain' | 'viceCaptain', value: string) =>
-    setDrafts((d) => ({
-      ...d,
-      [id]: { captain: '', viceCaptain: '', ...d[id], [field]: value },
-    }))
+    setDrafts((d) => {
+      const current = d[id] ?? { captain: '', viceCaptain: '' }
+      return { ...d, [id]: { ...current, [field]: value } }
+    })
 
   const save = async (id: string) => {
     const d = drafts[id]
