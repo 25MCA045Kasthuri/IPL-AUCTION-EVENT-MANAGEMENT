@@ -6,6 +6,8 @@ export interface TokenPayload {
   email: string
   role: 'ADMIN' | 'CONDUCTOR'
   name: string
+  /** User tokenVersion at issue time; mismatch after a password change = revoked. */
+  tv?: number
 }
 
 export function signToken(payload: TokenPayload): string {

@@ -8,6 +8,7 @@ import ImportWizard from '../components/ImportWizard'
 import AddPlayerModal from '../components/AddPlayerModal'
 import TransactionHistory from '../components/TransactionHistory'
 import WeightConfig from '../components/WeightConfig'
+import ChangePasswordPanel from '../components/ChangePasswordPanel'
 import ResetPanel from '../components/ResetPanel'
 import ConnectionStatus from '../components/ConnectionStatus'
 import { formatCrore, formatPrice } from '../utils/format'
@@ -184,6 +185,10 @@ export default function Admin() {
 
             <div className="mb-6">
               <WeightConfig onSaved={notify} />
+            </div>
+
+            <div className="mb-6">
+              <ChangePasswordPanel />
             </div>
           </>
         )}

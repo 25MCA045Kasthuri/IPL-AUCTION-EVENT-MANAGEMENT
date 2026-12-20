@@ -87,6 +87,17 @@ export const loginSchema = z.object({
   password: z.string().min(1, 'Password required'),
 })
 
+export const changePasswordSchema = z
+  .object({
+    currentPassword: z.string().min(1, 'Current password is required'),
+    newPassword: z.string().min(1, 'New password is required'),
+    confirmPassword: z.string().min(1, 'Confirm new password is required'),
+  })
+  .refine((v) => v.newPassword === v.confirmPassword, {
+    message: 'New passwords do not match',
+    path: ['confirmPassword'],
+  })
+
 const RANK_ERR = 'Invalid rank filter value.'
 
 export const rankFilterSchema = z
