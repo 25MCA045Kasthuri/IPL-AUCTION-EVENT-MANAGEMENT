@@ -1,7 +1,6 @@
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
 import iplLogo from '../assets/branding/ipl-logo.png'
-import swapLogo from '../assets/branding/swap-2k26.png'
 
 export default function Navbar() {
   const { user, logout } = useAuth()
@@ -29,14 +28,10 @@ export default function Navbar() {
             <span className="text-base font-extrabold tracking-wide text-white">
               IPL <span className="text-yellow-400">AUCTION</span>
             </span>
-            <span className="text-[10px] font-medium tracking-wide text-slate-400">
-              2K26
-            </span>
           </div>
           <div className="mx-1 hidden h-8 w-px shrink-0 bg-slate-700 md:block" />
-          <div className="flex shrink-0 flex-col items-start leading-tight">
-            <img src={swapLogo} alt="SWAP 2K26" className="h-7 w-auto sm:h-8" />
-            <span className="mt-0.5 hidden text-sm font-normal text-slate-300 md:block">
+          <div className="hidden shrink-0 flex-col items-start leading-tight md:flex">
+            <span className="text-sm font-normal text-slate-300">
               Jamal Mohamed College (Autonomous), Trichy - 20
               <br />
               PG and Research Department of Computer Science
