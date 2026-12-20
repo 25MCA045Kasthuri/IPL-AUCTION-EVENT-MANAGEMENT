@@ -1,12 +1,34 @@
 import { Team } from '../models/Team.js'
 import { asyncHandler } from '../middleware/asyncHandler.js'
 import { getTeamSummaries, getMinRequirements } from '../services/teamDataService.js'
+import { teamUpdateSchema } from '../validators/index.js'
+import { AppError } from '../utils/errors.js'
 import { Player, PlayerType } from '../models/Player.js'
 import { PlayerStatus } from '../models/enums.js'
+import { broadcastPublicUpdateInner } from '../sockets/events.js'
 
 export const listTeams = asyncHandler(async (_req, res) => {
   const teams = await Team.find().sort({ order: 1 }).lean()
   res.json({ success: true, data: teams })
+})
+
+// Admin-only: edit a team's captain / vice-captain. Only these two fields are
+// accepted — purse, playerCount and squad data can never be overwritten here.
+export const updateTeam = asyncHandler(async (req, res) => {
+  const parsed = teamUpdateSchema.parse(req.body)
+  if (parsed.captain === undefined && parsed.viceCaptain === undefined) {
+    throw new AppError('Nothing to update — provide captain and/or viceCaptain', 400)
+  }
+
+  const team = await Team.findById(req.params.id)
+  if (!team) throw new AppError('Team not found', 404)
+
+  if (parsed.captain !== undefined) team.captain = parsed.captain
+  if (parsed.viceCaptain !== undefined) team.viceCaptain = parsed.viceCaptain
+  await team.save()
+
+  await broadcastPublicUpdateInner()
+  res.json({ success: true, data: team })
 })
 
 // Admin dashboard: team summaries with spent, remaining, composition & eligibility flag.

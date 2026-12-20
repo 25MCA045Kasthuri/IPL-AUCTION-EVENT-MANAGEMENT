@@ -14,6 +14,11 @@ export const TEAMS = [
   { name: 'Royal Challengers Bengaluru', shortName: 'RCB', order: 3 },
   { name: 'Kolkata Knight Riders', shortName: 'KKR', order: 4 },
   { name: 'Gujarat Titans', shortName: 'GT', order: 5 },
+  { name: 'Delhi Capitals', shortName: 'DC', order: 6 },
+  { name: 'Lucknow Super Giants', shortName: 'LSG', order: 7 },
+  { name: 'Punjab Kings', shortName: 'PBKS', order: 8 },
+  { name: 'Rajasthan Royals', shortName: 'RR', order: 9 },
+  { name: 'Sunrisers Hyderabad', shortName: 'SRH', order: 10 },
 ]
 
 export async function connect() {
@@ -37,9 +42,15 @@ export async function cleanDB() {
   ])
 }
 
+// Idempotent: upserts by shortName so re-seeding never duplicates a team or
+// clobbers an existing team's purse/leadership.
 export async function seedTeams() {
   for (const t of TEAMS) {
-    await Team.create({ ...t, initialPurse: 90, remainingPurse: 90, playerCount: 0 })
+    await Team.updateOne(
+      { shortName: t.shortName },
+      { $setOnInsert: { ...t, initialPurse: 90, remainingPurse: 90, playerCount: 0, captain: null, viceCaptain: null } },
+      { upsert: true },
+    )
   }
 }
 

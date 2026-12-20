@@ -1,41 +1,6 @@
 import type { LiveTeam } from '../types'
 import { formatCrore } from '../utils/format'
-import cskLogo from '../assets/teams/csk.png'
-import miLogo from '../assets/teams/mi.png'
-import rcbLogo from '../assets/teams/rcb.png'
-import kkrLogo from '../assets/teams/kkr.png'
-import gtLogo from '../assets/teams/gt.png'
-
-const TEAM_LOGOS: Record<string, { src: string; alt: string }> = {
-  CSK: { src: cskLogo, alt: 'Chennai Super Kings' },
-  MI: { src: miLogo, alt: 'Mumbai Indians' },
-  RCB: { src: rcbLogo, alt: 'Royal Challengers Bengaluru' },
-  KKR: { src: kkrLogo, alt: 'Kolkata Knight Riders' },
-  GT: { src: gtLogo, alt: 'Gujarat Titans' },
-}
-
-const TEAM_THEME: Record<string, { border: string; header: string }> = {
-  CSK: {
-    border: 'border-yellow-500',
-    header: 'bg-yellow-500/15',
-  },
-  KKR: {
-    border: 'border-purple-500',
-    header: 'bg-purple-500/15',
-  },
-  MI: {
-    border: 'border-sky-500',
-    header: 'bg-sky-500/15',
-  },
-  RCB: {
-    border: 'border-red-500',
-    header: 'bg-red-500/15',
-  },
-  GT: {
-    border: 'border-teal-500',
-    header: 'bg-teal-500/15',
-  },
-}
+import { TEAM_LOGOS, TEAM_THEME } from '../utils/teamAssets'
 
 const ROLE_ORDER = ['Batsman', 'Bowler', 'All-Rounder', 'Wicketkeeper'] as const
 const ROLE_COLOR: Record<string, string> = {
@@ -82,11 +47,18 @@ export default function TeamCard({ team }: { team: LiveTeam }) {
             <div className="min-w-0">
               <h3 className="text-xl font-black text-white">{team.shortName}</h3>
               <p className="truncate text-xs text-slate-400">{team.name}</p>
+              <p className="mt-0.5 truncate text-[11px] text-slate-500">
+                Captain: <span className="font-semibold text-slate-300">{team.captain || '—'}</span>
+                {' · '}VC: <span className="font-semibold text-slate-300">{team.viceCaptain || '—'}</span>
+              </p>
             </div>
           </div>
           <div className="shrink-0 text-right">
             <div className="text-3xl font-black text-yellow-400">{formatCrore(team.remainingPurse)}</div>
             <div className="text-[11px] font-medium tracking-wide text-slate-400">REMAINING</div>
+            <div className="mt-1 text-[11px] font-medium tracking-wide text-slate-400">
+              <span className="font-bold text-white">{MAX_SLOTS - team.composition.total}</span> slots left
+            </div>
           </div>
         </div>
       </div>

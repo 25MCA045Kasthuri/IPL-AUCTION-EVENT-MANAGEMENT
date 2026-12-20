@@ -113,7 +113,7 @@ describe('Manual player entry — POST /api/players (admin only)', () => {
 
   it.each([
     ['ranking below 1', { ranking: 0 }],
-    ['ranking above 150', { ranking: 151 }],
+    ['ranking above 200', { ranking: 201 }],
     ['non-integer ranking', { ranking: 2.5 }],
     ['negative base price', { basePrice: -1 }],
     ['non-tier base price', { basePrice: 0.5 }],
@@ -173,8 +173,8 @@ describe('Manual player entry — POST /api/players (admin only)', () => {
   })
 })
 
-describe('IPL ranking extended to 150 (TEST A/B/G)', () => {
-  it('accepts a manual add with ranking 111 — within the extended 1-150 range', async () => {
+describe('IPL ranking extended to 200 (TEST A/B/G)', () => {
+  it('accepts a manual add with ranking 111 — within the extended 1-200 range', async () => {
     const token = await adminToken()
 
     const res = await request(app)
@@ -200,31 +200,31 @@ describe('IPL ranking extended to 150 (TEST A/B/G)', () => {
     expect(res.body.message).toBe('IPL Ranking already assigned to another player.')
   })
 
-  it('rejects ranking above 150 (e.g. 151)', async () => {
+  it('rejects ranking above 200 (e.g. 201)', async () => {
     const token = await adminToken()
 
     const res = await request(app)
       .post('/api/players')
       .set('Authorization', `Bearer ${token}`)
-      .send({ ...VALID_PLAYER, name: 'Rank 151 Player', ranking: 151 })
+      .send({ ...VALID_PLAYER, name: 'Rank 201 Player', ranking: 201 })
 
     expect(res.status).toBe(400)
-    expect(res.body.errors.some((e: { message: string }) => e.message.includes('cannot exceed 150'))).toBe(true)
+    expect(res.body.errors.some((e: { message: string }) => e.message.includes('cannot exceed 200'))).toBe(true)
   })
 
-  it('blocks the 151st player when 150 already exist with the exact message', async () => {
+  it('blocks the 201st player when 200 already exist with the exact message', async () => {
     const token = await adminToken()
-    for (let i = 1; i <= 150; i++) {
+    for (let i = 1; i <= 200; i++) {
       await createPlayer({ name: `Player ${i}`, ranking: i })
     }
 
     const res = await request(app)
       .post('/api/players')
       .set('Authorization', `Bearer ${token}`)
-      .send({ ...VALID_PLAYER, name: 'Player 151', ranking: 1 })
+      .send({ ...VALID_PLAYER, name: 'Player 201', ranking: 1 })
 
     expect(res.status).toBe(400)
-    expect(res.body.message).toBe('Maximum player limit of 150 reached.')
+    expect(res.body.message).toBe('Maximum player limit of 200 reached.')
   })
 })
 

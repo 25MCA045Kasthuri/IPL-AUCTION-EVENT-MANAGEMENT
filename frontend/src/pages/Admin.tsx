@@ -191,7 +191,7 @@ export default function Admin() {
         {/* Team purse / eligibility */}
         <div className="mb-8">
           <h2 className="mb-3 text-xl font-bold">Team Purse &amp; Squad Eligibility</h2>
-          <TeamPursePanel summaries={data.summaries} />
+          <TeamPursePanel summaries={data.summaries} canEdit={isAdmin} onSaved={notify} />
         </div>
 
         {/* Player management table */}
@@ -241,7 +241,7 @@ export default function Admin() {
                 min={1}
                 value={rankTo}
                 onChange={(e) => setRankTo(e.target.value)}
-                placeholder="150"
+                placeholder="200"
                 className="w-24 rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-sm text-white outline-none focus:border-yellow-400"
               />
             </div>

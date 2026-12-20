@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { api, ApiError } from '../services/api'
 import type { ManualPlayerInput, Player, PlayerRole } from '../types'
 
-const IPL_RANKING_MAX = 150
+const IPL_RANKING_MAX = 200
 
 interface Props {
   onClose: () => void

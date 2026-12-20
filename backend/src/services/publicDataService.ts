@@ -27,6 +27,8 @@ export interface PublicTeam {
   id: string
   name: string
   shortName: string
+  captain: string | null
+  viceCaptain: string | null
   initialPurse: number
   spent: number
   remainingPurse: number
@@ -48,6 +50,8 @@ export async function buildPublicSnapshot(): Promise<PublicSnapshot> {
       id: String(team._id),
       name: team.name,
       shortName: team.shortName,
+      captain: team.captain ?? null,
+      viceCaptain: team.viceCaptain ?? null,
       initialPurse: team.initialPurse,
       spent,
       remainingPurse: team.remainingPurse,

@@ -7,6 +7,8 @@ export interface ITeam {
   remainingPurse: number
   playerCount: number
   order: number
+  captain: string | null
+  viceCaptain: string | null
   createdAt?: Date
   updatedAt?: Date
 }
@@ -21,6 +23,10 @@ const teamSchema = new Schema<TeamDoc>(
     remainingPurse: { type: Number, required: true, min: 0, default: 90 },
     playerCount: { type: Number, required: true, min: 0, default: 0 },
     order: { type: Number, default: 0 },
+    // Admin-configurable leadership. Never invented by the app — left empty
+    // until the event admin assigns real names.
+    captain: { type: String, default: null, trim: true },
+    viceCaptain: { type: String, default: null, trim: true },
   },
   { timestamps: true },
 )

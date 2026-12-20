@@ -55,6 +55,23 @@ export const resetSchema = z.object({
   confirmation: z.literal('RESET AUCTION', { message: 'Type RESET AUCTION to confirm' }),
 })
 
+// Captain / vice-captain are admin-configured strings (never invented by the
+// app). Empty string clears the field back to null.
+export const teamUpdateSchema = z.object({
+  captain: z
+    .string()
+    .trim()
+    .max(60, 'Captain name is too long')
+    .optional()
+    .transform((v) => (v === undefined ? undefined : v === '' ? null : v)),
+  viceCaptain: z
+    .string()
+    .trim()
+    .max(60, 'Vice-captain name is too long')
+    .optional()
+    .transform((v) => (v === undefined ? undefined : v === '' ? null : v)),
+})
+
 export const weightsSchema = z
   .object({
     rankingWeight: z.coerce.number().min(0).max(100),

@@ -43,6 +43,8 @@ export interface Team {
   _id: string
   name: string
   shortName: string
+  captain: string | null
+  viceCaptain: string | null
   initialPurse: number
   remainingPurse: number
   playerCount: number
@@ -71,6 +73,8 @@ export interface LiveTeam {
   id: string
   name: string
   shortName: string
+  captain: string | null
+  viceCaptain: string | null
   initialPurse: number
   spent: number
   remainingPurse: number

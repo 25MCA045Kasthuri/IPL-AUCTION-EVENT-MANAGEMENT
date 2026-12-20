@@ -1,16 +1,9 @@
 import useLiveSnapshot from '../hooks/useLiveSnapshot'
 import TeamCard from '../components/TeamCard'
 import ConnectionStatus from '../components/ConnectionStatus'
+import { TEAM_DISPLAY_ORDER } from '../utils/teamAssets'
 import collegeLogo from '../assets/branding/college-logo.png'
 import eventIncharge from '../assets/branding/event-incharge.png'
-
-const TEAM_DISPLAY_ORDER: Record<string, number> = {
-  CSK: 0,
-  MI: 1,
-  RCB: 2,
-  KKR: 3,
-  GT: 4,
-}
 
 export default function LiveAuction() {
   const { snapshot, loading, error } = useLiveSnapshot()
