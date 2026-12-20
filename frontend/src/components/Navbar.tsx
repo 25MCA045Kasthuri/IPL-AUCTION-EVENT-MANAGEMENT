@@ -1,6 +1,7 @@
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
 import iplLogo from '../assets/branding/ipl-logo.png'
+import collegeLogo from '../assets/branding/college-logo.png'
 
 export default function Navbar() {
   const { user, logout } = useAuth()
@@ -30,8 +31,13 @@ export default function Navbar() {
             </span>
           </div>
           <div className="mx-1 hidden h-8 w-px shrink-0 bg-slate-700 md:block" />
-          <div className="hidden shrink-0 flex-col items-start leading-tight md:flex">
-            <span className="text-sm font-normal text-slate-300">
+          <div className="flex shrink-0 items-center gap-2 leading-tight">
+            <img
+              src={collegeLogo}
+              alt="Jamal Mohamed College"
+              className="h-8 w-auto shrink-0 object-contain sm:h-9 md:h-10"
+            />
+            <span className="hidden text-sm font-normal text-slate-300 md:block">
               Jamal Mohamed College (Autonomous), Trichy - 20
               <br />
               PG and Research Department of Computer Science
