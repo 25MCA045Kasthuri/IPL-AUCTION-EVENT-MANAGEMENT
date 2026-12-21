@@ -33,6 +33,13 @@ export const config = {
     ranking: num(process.env.RANKING_WEIGHT, 70),
     purse: num(process.env.PURSE_WEIGHT, 30),
   },
+  // Provider REST API delivery for admin OTPs (preferred). Render's free plan
+  // blocks outbound SMTP ports 465/587, so the API route is used when set.
+  mail: {
+    apiKey: process.env.EMAIL_API_KEY || '',
+    apiUrl: process.env.EMAIL_API_URL || 'https://api.brevo.com/v3/smtp/email',
+    from: process.env.EMAIL_FROM || process.env.SMTP_FROM || process.env.SMTP_USER || '',
+  },
   // SMTP delivery for admin password-change OTPs (set in Render dashboard).
   smtp: {
     host: process.env.SMTP_HOST || '',

@@ -24,7 +24,15 @@ services:
         sync: false
       - key: CLIENT_URL
         sync: false
-      # Email OTP delivery for admin password change (SMTP credentials)
+      # Email OTP delivery for admin password change.
+      # Preferred: provider REST API (Render free blocks SMTP 465/587).
+      - key: EMAIL_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
+      - key: EMAIL_API_URL
+        sync: false
+      # Alternative: SMTP (Render paid plans only)
       - key: SMTP_HOST
         sync: false
       - key: SMTP_PORT
