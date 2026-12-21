@@ -70,7 +70,9 @@ async function sendViaApi(to: string, otp: string): Promise<void> {
       /* non-JSON error body */
     }
     console.error('[EMAIL] OTP delivery failed:', detail)
-    throw new AppError('Could not send OTP email. Please try again later.', 502)
+    // Admin-only endpoint: surface the provider's status/reason so delivery
+    // problems are diagnosable. Provider messages never contain the OTP.
+    throw new AppError(`Could not send OTP email (${detail}). Please try again later.`, 502)
   }
 }
 
